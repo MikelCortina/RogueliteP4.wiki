@@ -25,8 +25,8 @@
 
 <h3>4. Sistemas de Combate (Armas y Slot)</h3>
 <ul>
-    <li><strong>Armas:</strong> Son m&oacute;dulos de disparo autom&aacute;tico. El fusil de asalto es ideal para ataques sostenidos, el boomerang premia la aglomeraci&oacute;n de enemigos, y el cuerpo a cuerpo (barridos) recompensa jugar cerca del peligro. Escalan con las estad&iacute;sticas base y mejoran su porcentaje de escalado al subir de nivel[cite: 73].</li>
-    <li><strong>La M&aacute;quina Tragaperras:</strong> Se carga progresivamente. Al llenarse, rueda s&oacute;la generando tres s&iacute;mbolos. Los s&iacute;mbolos pasivos aplican su efecto de inmediato, mientras que los activos quedan a la espera del <em>input</em> del jugador. Si la slot se llena mientras hay s&iacute;mbolos pendientes, entra en "sobrecarga", acumulando un &uacute;nico giro extra[cite: 69].</li>
+    <li><strong>Armas:</strong> Son m&oacute;dulos de disparo autom&aacute;tico[cite: 73]. El fusil de asalto es ideal para ataques sostenidos, el boomerang premia la aglomeraci&oacute;n de enemigos, y el cuerpo a cuerpo (barridos) recompensa jugar cerca del peligro[cite: 73]. Escalan con las estad&iacute;sticas base y mejoran su porcentaje de escalado al subir de nivel[cite: 73].</li>
+    <li><strong>La M&aacute;quina Tragaperras:</strong> Se carga progresivamente por tiempo[cite: 69]. Al llenarse, rueda sola generando s&iacute;mbolos[cite: 69]. Los s&iacute;mbolos pasivos aplican su efecto de inmediato, mientras que los activos quedan a la espera del <em>input</em> del jugador[cite: 69]. Si la slot se llena mientras hay s&iacute;mbolos pendientes, entra en "sobrecarga", acumulando la carga para una siguiente tirada[cite: 69].</li>
 </ul>
 
 <h3>5. S&iacute;mbolos y Pasivas</h3>
@@ -39,9 +39,9 @@
             <li><em>De Slot:</em> Rarísimos, alteran a la m&aacute;quina en s&iacute; (guardar s&iacute;mbolos, duplicarlos)[cite: 76].</li>
         </ul>
     </li>
-    <li><strong>El Jackpot:</strong> Alinear tres s&iacute;mbolos id&eacute;nticos en un giro desencadena una reacci&oacute;n masiva que potencia exponencialmente la duraci&oacute;n o impacto del s&iacute;mbolo[cite: 69, 76].</li>
-    <li><strong>Pasivas:</strong> A diferencia de los s&iacute;mbolos iterativos, las pasivas cambian las normas de la partida desde el inicio (ej. agregar un cuarto carrete a la tragaperras, o recoger el bot&iacute;n magn&eacute;ticamente)[cite: 77, 78, 79].</li>
+    <li><strong>El Jackpot:</strong> Alinear tres s&iacute;mbolos id&eacute;nticos en un giro desencadena una versi&oacute;n mejorada de su efecto, m&aacute;s potente o duradera[cite: 69, 76].</li>
+    <li><strong>Pasivas:</strong> A diferencia de los s&iacute;mbolos iterativos, las pasivas producen cambios permanentes en las reglas de la <em>run</em> desde que se adquieren (ej. agregar un cuarto carrete a la tragaperras, o recoger el bot&iacute;n magn&eacute;ticamente)[cite: 77, 78, 79].</li>
 </ul>
 
 <h3>6. Enemigos y Progresi&oacute;n de Oleadas</h3>
-<p>Las oleadas aumentan su dificultad escalando la vida y da&ntilde;o enemigo, adem&aacute;s del <em>spawn rate</em> (frecuencia de aparici&oacute;n)[cite: 82]. Los arquetipos var&iacute;an desde el enemigo b&aacute;sico y las hordas perseguidoras, hasta los <em>Escupidores</em> de proyectiles circulares y <em>Corredores</em> que realizan ataques en l&iacute;nea recta[cite: 81]. Cada 5 rondas, la partida presenta un <em>hardgate</em> en forma de jefe o un incremento masivo de apariciones[cite: 82].</p>
+<p>Las oleadas aumentan su dificultad escalando la vida y da&ntilde;o enemigo, adem&aacute;s del <em>spawn rate</em> (frecuencia de aparici&oacute;n)[cite: 82]. Los arquetipos var&iacute;an desde el enemigo b&aacute;sico y las hordas perseguidoras, hasta los <em>Escupidores</em> de proyectiles circulares y <em>Corredores</em> que realizan ataques en l&iacute;nea recta tras marcar un &aacute;rea[cite: 81]. Cada 5 rondas, la partida presenta un evento especial o jefe que funciona como <em>hardgate</em>[cite: 82].</p>
