@@ -1,6 +1,6 @@
 <h1>Wiki: Slots &amp; Potatoes</h1>
 
-<p>Bienvenido a la documentaci&oacute;n oficial del proyecto <strong>Slots &amp; Potatoes</strong>. En este repositorio encontrar&aacute;s toda la informaci&oacute;n t&eacute;cnica, arquitect&oacute;nica y de dise&ntilde;o necesaria para el desarrollo de la Vertical Slice.</p>
+<p>Bienvenido a la documentaci&oacute;n oficial del proyecto <strong>Slots &amp; Potatoes</strong>. En este repositorio encontrar&aacute;s toda la informaci&oacute;n t&eacute;cnica, arquitect&oacute;nica y de dise&ntilde;o necesaria para el desarrollo de la Vertical Slice[cite: 67, 85].</p>
 
 <h2>&Iacute;ndice</h2>
 <ol>
