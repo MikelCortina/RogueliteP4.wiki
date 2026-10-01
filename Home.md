@@ -1,43 +1,151 @@
-<h1>Wiki: Slots &amp; Potatoes</h1>
+<h1>Wiki del Proyecto: Slots & Potatoes</h1>
 
-<p>Bienvenido a la documentaci&oacute;n oficial del proyecto <strong>Slots &amp; Potatoes</strong>. En este repositorio encontrar&aacute;s toda la informaci&oacute;n t&eacute;cnica, arquitect&oacute;nica y de dise&ntilde;o necesaria para el desarrollo de la Vertical Slice.</p>
+<h2>Secciones Generales</h2>
 
-<h2>&Iacute;ndice</h2>
+<h3>1. Título y Descripción Breve</h3>
+<p><strong>Título:</strong> Slots & Potatoes.</p>
+<p><strong>Descripción:</strong> Videojuego tipo roguelite de supervivencia por oleadas, donde el arsenal y las habilidades del personaje se gestionan a través de una mecánica central de máquina tragaperras (slot).</p>
+
+<h3>2. Sobre el proyecto</h3>
+<ul>
+    <li><strong>Objetivos:</strong> Desarrollar una demo funcional (vertical slice) para validar el bucle jugable que incluye un menú, selección de pasivas/símbolos, combate con oleadas, tienda y progresión mínima.</li>
+    <li><strong>Scope:</strong> El alcance inicial prioriza un núcleo jugable con tres armas básicas, un conjunto reducido de símbolos (escudo, monedas, daño, estadística) y enemigos simples antes de escalar la complejidad de los sistemas.</li>
+    <li><strong>Referencias e Inspiración:</strong> 
+        <ul>
+            <li><em>Brotato:</em> Inspiración directa para la jugabilidad de supervivencia y arenas.</li>
+            <li><em>Slots & Daggers:</em> Referencia principal para las mecánicas de itemización mediante tragaperras.</li>
+            <li><em>Clover Pit:</em> Referencia para la integración del menú de selección y equipamiento de pasivas.</li>
+        </ul>
+    </li>
+</ul>
+
+<hr>
+
+<h1>GDD: Game Design Document</h1>
+
+<h2>1. Overview</h2>
+<p>Slots & Potatoes se plantea como un juego dinámico de acción en el que el jugador se enfrenta a hordas de enemigos en arenas cerradas. La innovación principal radica en sustituir la recolección tradicional de objetos por una tragaperras (slot) que gira y otorga efectos, estadísticas temporales o habilidades en medio del combate. Se busca que el progreso se base en la adaptación y la correcta construcción de combinaciones (builds) entre oleadas.</p>
+
+<h2>2. Project pillars</h2>
+<ul>
+    <li><strong>Evolución dinámica de Builds:</strong> Las builds no deben ser estáticas; se fomenta que el jugador deba replantear sus estrategias y combinaciones a medida que avanza la partida hacia el <em>lategame</em>.</li>
+    <li><strong>Claridad Visual y Repetición:</strong> Los efectos de los símbolos deben basarse en resultados claros, frecuentes y fáciles de leer durante la acción, evitando efectos excesivamente complejos en una sola activación.</li>
+    <li><strong>Sinergia entre Sistemas:</strong> Las armas base (fusil, boomerang, cuerpo a cuerpo) y la tragaperras deben retroalimentarse para potenciar estilos de juego únicos definidos por las estadísticas.</li>
+</ul>
+
+<h2>3. Project flow</h2>
+<p>El flujo del juego se define por el siguiente ciclo (bucle jugable):</p>
 <ol>
-    <li><a href="#informacion-general">Informaci&oacute;n General</a></li>
-    <li><a href="#sobre-el-proyecto">Sobre el proyecto</a></li>
-    <li><a href="#calendarizacion">Calendarizaci&oacute;n</a></li>
-    <li><a href="Game-Design-Document">GDD (Game Design Document)</a></li>
-    <li><a href="Technical-Design-Document">TDD (Technical Design Document)</a></li>
-    <li><a href="Bibliografia">Bibliograf&iacute;a y referencias</a></li>
+    <li><strong>Menú Principal:</strong> Selección de símbolos y pasivas iniciales.</li>
+    <li><strong>Gameplay (Oleada):</strong> Supervivencia temporal frente a hordas secuenciadas. Se obtiene carga para la slot y se recolectan monedas de los enemigos eliminados.</li>
+    <li><strong>Transición:</strong> Al finalizar la oleada, se otorga un vale de oleada y se transiciona a la tienda.</li>
+    <li><strong>Tienda:</strong> Compra de nuevos símbolos o mejoras (con monedas) y adquisición de pasivas o capacidad máxima (con vales).</li>
+    <li>El ciclo se repite con un incremento progresivo de dificultad.</li>
 </ol>
 
-<hr>
+<h2>4. Features y sistemas</h2>
 
-<h2 id="informacion-general">Informaci&oacute;n General</h2>
+<h3>4.1 Sistema de Slot (Tragaperras)</h3>
 <ul>
-    <li><strong>T&iacute;tulo del proyecto:</strong> Slots &amp; Potatoes.</li>
-    <li><strong>Descripci&oacute;n breve:</strong> Un videojuego <em>roguelite</em> de supervivencia por oleadas (<em>auto-battler</em>) donde el flujo del combate, la econom&iacute;a y la obtenci&oacute;n de habilidades est&aacute;n dictados por una m&aacute;quina tragaperras (slot) integrada directamente en la acci&oacute;n.</li>
-    <li><strong>G&eacute;nero:</strong> Supervivencia / Auto-battler / Roguelite.</li>
-    <li><strong>Motor y Plataforma:</strong> Unity (C#) enfocado inicialmente a PC.</li>
+    <li><strong>Descripción y Reglas:</strong> La slot se carga de forma pasiva a lo largo del tiempo o mediante daño (según pasivas). Al llenarse, rueda automáticamente.</li>
+    <li><strong>Activación:</strong> Los aumentos de estadística se aplican instantáneamente; los símbolos activos quedan pendientes de un <em>input</em> del jugador. La máquina puede entrar en "sobrecarga" para almacenar otra tirada si hay símbolos sin activar.</li>
+    <li><strong>Jackpot:</strong> Si aparecen tres símbolos iguales, se genera una versión potenciada y más eficiente del efecto.</li>
 </ul>
 
-<hr>
-
-<h2 id="sobre-el-proyecto">Sobre el proyecto</h2>
+<h3>4.2 Arsenal y Estadísticas</h3>
 <ul>
-    <li><strong>Objetivos de la experiencia:</strong> Conseguir un bucle jugable fren&eacute;tico donde el jugador no tenga que preocuparse de apuntar o disparar, sino de esquivar multitudes de enemigos mientras toma decisiones estrat&eacute;gicas r&aacute;pidas sobre qu&eacute; s&iacute;mbolos activar y c&oacute;mo hacer evolucionar su <em>build</em> a trav&eacute;s de la tienda y la tragaperras.</li>
-    <li><strong>Origen de la idea:</strong> Surge de la intenci&oacute;n de integrar la aleatoriedad controlada de los juegos de apuestas y <em>deckbuilders</em> en un entorno de acci&oacute;n en tiempo real, inspir&aacute;ndose en din&aacute;micas de itemizaci&oacute;n por azar.</li>
-    <li><strong>Scope de la Vertical Slice:</strong> El objetivo no es programar el juego entero, sino alcanzar r&aacute;pido una versi&oacute;n fiel al GDD: una <em>run</em> completa con men&uacute;, selecci&oacute;n de s&iacute;mbolos y pasivas, un par de armas funcionales, oleadas simples de enemigos, tienda y la m&aacute;quina tragaperras totalmente operativa.</li>
+    <li><strong>Estadísticas Base:</strong> Daño, Cadencia, Crítico, Reducción de daño, Regeneración, Velocidad de movimiento, Vida máxima y Velocidad de carga.</li>
+    <li><strong>Armas:</strong> Atacan automáticamente al objetivo más cercano. Existen perfiles diferenciados: Fusil de asalto (proyectiles), Boomerang (daño de área y rebote) y Cuerpo a cuerpo (barridos). Escalan según el nivel y las estadísticas activas.</li>
 </ul>
 
+<h3>4.3 Símbolos y Pasivas</h3>
+<ul>
+    <li><strong>Símbolos:</strong> Elementos equipables que caen en la slot. Se dividen en: Estadísticas, Efecto frecuente/Activos, Conversión y Símbolos de slot (que alteran la máquina misma).</li>
+    <li><strong>Pasivas (Modificadores de Mecánica):</strong> Mejoras estructurales y permanentes compradas con vales. Alteran reglas profundas (ej. disparo doble, añadir una ruleta extra, drops en área).</li>
+</ul>
+
+<h3>4.4 Enemigos y Eventos</h3>
+<ul>
+    <li><strong>Enemigos:</strong> Se incluyen varios arquetipos: Básico, Perseguidores (hordas), Escupidores (ataque a distancia), Escupidores de anillas y Corredores (dashes).</li>
+    <li><strong>Oleadas:</strong> Cada 5 oleadas se introduce un evento especial o jefe como <em>hardgate</em> para poner a prueba la build del usuario.</li>
+</ul>
+
+<h2>5. Tutorialización + Accesibilidad</h2>
+<ul>
+    <li>Se introducirán los símbolos progresivamente (bloqueados al inicio) para que el jugador comprenda la lógica base antes de tener acceso a combinaciones complejas.</li>
+    <li>A nivel de interfaz, se incluirá retroalimentación visual clara, como temporizadores en pantalla para los efectos temporales (ej. modo berserk), facilitando la lectura del estado del personaje.</li>
+</ul>
+
+<h2>6. Objetivos usuario</h2>
+<ul>
+    <li>El objetivo principal del jugador durante el combate es <strong>sobrevivir</strong> el tiempo estipulado de la oleada; eliminar enemigos no es un requisito de victoria, sino un medio para conseguir recursos y evitar ser abrumado.</li>
+    <li>A largo plazo, el objetivo es escalar matemáticamente los efectos de la tragaperras y construir combinaciones sinérgicas para superar los eventos de jefes de cada 5 rondas.</li>
+</ul>
+
+<h2>7. Controles</h2>
+<p>El esquema de controles se diseña para ser minimalista, favoreciendo el posicionamiento estratégico. Las armas atacan de forma automática. El jugador se centrará en el movimiento (desplazamiento por la arena) y en pulsar un botón específico (input) para activar los efectos de los símbolos activos que queden almacenados en la slot.</p>
+
 <hr>
 
-<h2 id="calendarizacion">Calendarizaci&oacute;n y Pipeline</h2>
-<p>El plan de desarrollo se divide en un <em>pipeline</em> estricto dise&ntilde;ado para validar los sistemas independientes antes de acoplarlos:</p>
+<h1>TDD: Technical Design Document</h1>
+
+<h2>1. Objetivos técnicos</h2>
 <ul>
-    <li><strong>Fase 1 - Base Jugable y Entorno:</strong> Desarrollo del movimiento del jugador, c&aacute;mara, sistema de vida, recibir da&ntilde;o, y creaci&oacute;n del enemigo b&aacute;sico con l&oacute;gica de persecuci&oacute;n y muerte.</li>
-    <li><strong>Fase 2 - Sistema de Estad&iacute;sticas y Armas:</strong> Implementaci&oacute;n del gestor de estad&iacute;sticas (da&ntilde;o, cadencia, cr&iacute;tico, velocidad, etc.) y desarrollo de los m&oacute;dulos de armamento (fusil, boomerang y cuerpo a cuerpo) que escalan en base a dichos atributos.</li>
-    <li><strong>Fase 3 - El N&uacute;cleo (Slot y S&iacute;mbolos):</strong> Creaci&oacute;n del sistema de la m&aacute;quina tragaperras (carga por tiempo, tiradas, sobrecarga) separado estructuralmente del sistema de resoluci&oacute;n de s&iacute;mbolos y detecci&oacute;n de <em>Jackpots</em>.</li>
-    <li><strong>Fase 4 - Bucle, Econom&iacute;a y Pulido:</strong> Conexi&oacute;n del sistema de oleadas secuenciadas con la transici&oacute;n a la tienda, integraci&oacute;n de las pasivas inmutables y persistencia ligera de desbloqueos en el men&uacute; principal.</li>
+    <li>Alcanzar rápidamente una <em>vertical slice</em> funcional y fiel al GDD para validar el núcleo jugable, reduciendo el riesgo de refactorizaciones futuras.</li>
+    <li>Desacoplar el contenido (estadísticas, comportamiento de símbolos) de la base de código dura, basando la arquitectura de los ítems en datos (Data-driven design).</li>
 </ul>
+
+<h2>2. Riesgos técnicos</h2>
+<ul>
+    <li><strong>Rendimiento:</strong> La aparición masiva de entidades enemigas simultáneas puede afectar a los <em>frames</em>. Se establecerá un límite de enemigos activos por ronda.</li>
+    <li><strong>Acoplamiento:</strong> Dado el número de sistemas simultáneos (slot, armas, enemigos, economía), el riesgo de crear clases monolíticas es alto. Se atajará delegando responsabilidades estrictas a sistemas aislados.</li>
+</ul>
+
+<h2>3. Guías de estilo</h2>
+<p>Se aplicarán los principios SOLID, manteniendo una única responsabilidad por clase. Las dependencias apuntarán siempre hacia interfaces o datos y no hacia implementaciones concretas. La comunicación entre módulos se realizará exclusivamente mediante eventos o <em>callbacks</em> para evitar referencias cruzadas innecesarias.</p>
+
+<h2>4. Librerías externas</h2>
+<p><em>(Sección reservada para documentar librerías de terceros, por ejemplo, frameworks de UI, herramientas de analíticas o bibliotecas de físicas a medida que se defina la producción).</em></p>
+
+<h2>5. Organización de código (Arquitectura y Sistemas)</h2>
+<p>La estructura del código se dividirá en módulos independientes que actuarán como gestores (Managers):</p>
+<ul>
+    <li><strong>GameManager / RunManager:</strong> Control del estado global (menú, tienda, pausa, fin) sin intervenir en la lógica de combate.</li>
+    <li><strong>WaveManager:</strong> Secuenciación de oleadas y transición a la tienda.</li>
+    <li><strong>PlayerStats:</strong> Punto único de consulta para estadísticas base y modificadores.</li>
+    <li><strong>WeaponSystem:</strong> Gestión del disparo, escalado y dependencias a estadísticas.</li>
+    <li><strong>SlotSystem:</strong> Control de carga, generación de tiradas, activación y sobrecarga, desconectado de qué hace cada símbolo en particular.</li>
+    <li><strong>SymbolSystem:</strong> Resolución matemática y lógica de los efectos y jackpots.</li>
+    <li><strong>EnemySystem:</strong> Gestión básica de vida, daño y recompensas.</li>
+    <li><strong>ShopSystem y PassiveSystem:</strong> Gestión de compras e inyección de reglas permanentes de la partida.</li>
+</ul>
+
+<h2>6. Política de ramas (Git)</h2>
+<p><em>(Se establecerá flujo de ramas basado en GitFlow o Trunk-based development para separar ramas de experimentación de features de las ramas de desarrollo y Master/Main).</em></p>
+
+<h2>7. Presupuesto de performance</h2>
+<p><em>(Se establecerá un máximo de polígonos, límite de draw calls y techo de instanciación de entidades/proyectiles para garantizar una correcta ejecución del límite de enemigos por oleada).</em></p>
+
+<h2>8. Método de entrega de builds</h2>
+<p><em>(Sección reservada para indicar el uso de integración continua o métodos de despliegue en plataformas para testeos de la demo funcional).</em></p>
+
+<h2>9. Versionado</h2>
+<p><em>(Se definirán aquí los saltos de versión (v0.1, v0.2, etc.) vinculados al cumplimiento de las fases de desarrollo del pipeline técnico).</em></p>
+
+<h2>10. Plataforma y requisitos</h2>
+<p>Se orientará inicialmente al desarrollo para PC, siendo una demo controlada, aunque escalable a móviles y consolas debido a su minimalismo en inputs.</p>
+
+<h2>11. Elección de engine</h2>
+<p>Se utilizará <strong>Unity</strong> (inferido por el uso arquitectónico explícito de <code>ScriptableObjects</code> en la planificación de datos de mejoras, símbolos y contenido modular).</p>
+
+<h2>12. Pipeline de Producción (Secciones específicas)</h2>
+<p>El desarrollo técnico se planifica en las siguientes fases secuenciales para evitar construir sobre bases inestables:</p>
+<ol>
+    <li><strong>Fase 1: Base jugable.</strong> Esqueleto del juego (movimiento, vida, daño básico, spawn).</li>
+    <li><strong>Fase 2: Sistema de estadísticas.</strong> Lectura e implementación de los modificadores de PlayerStats aplicados en datos.</li>
+    <li><strong>Fase 3: Armas.</strong> Armado de comportamiento base y escalados.</li>
+    <li><strong>Fase 4: Slot funcional.</strong> Máquina básica aislada (sin depender del sistema de símbolos aún).</li>
+    <li><strong>Fase 5: Símbolos (Data-driven).</strong> ScriptableObjects para efectos, niveles y jackpots iniciales.</li>
+    <li><strong>Fase 6 y 7: Oleadas, Tienda y Pasivas.</strong> Ciclo completo de final de ronda, economía y alteración de reglas.</li>
+    <li><strong>Fase 8: Progresión.</strong> Persistencia y desbloqueos para la versión demo.</li>
+</ol>
